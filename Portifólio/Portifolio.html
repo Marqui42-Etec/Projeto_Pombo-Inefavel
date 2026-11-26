@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portifólio</title>
+</head>
+<body>
+    <style>
+        body{
+            background-color: #E6E6FA;
+        }
+        #quadrado{
+            background-color: #D8BFD8;
+            width: 45%;
+            height: fit-content;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 10px;
+            border: 5px solid #d698d6;
+        }
+        #titulo{
+            background-color: #d698d6;
+            height: 10%;
+            border: 0;
+            text-align: center;
+            color: aliceblue;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        fieldset{
+            background-color: #D8BFD8;
+        }
+        legend{
+            color: aliceblue;
+        }
+        h1{
+            margin: 0;
+        }
+        input{
+            background-color: aliceblue;
+        }
+    </style>
+    <div id="quadrado">
+        <div id="titulo">
+            <h1>Portifólio</h1>
+        </div>
+        <fieldset>
+            <legend>Microempreendedor Individual</legend>
+
+
+            Nome: 
+            <input type="text" name="nome" placeholder="Digite seu nome:"></input><p></p>
+            
+            <label>
+                E-mail:
+                <input type="text" name="E-mail" placeholder="Digite seu E-mail:"></input><p></p>
+            </label>
+
+            <label>
+                Senha:
+                <input type="password" name="senha" maxlength="3" size="5"></input><p><br>
+            </label>
+
+
+            Produtos de seu interesse:<br>
+            <input type="checkbox" name="cripto" value="cripto">Criptomoedas<br>
+            <input type="checkbox" name="casas" value="casas">Especulação Imobiliária<br>
+            <input type="checkbox" name="agro" value="agro">Agronegócio<br>
+            <input type="checkbox" name="comida" value="comida">Ramo Alimentício<br>
+            <input type="checkbox" name="pet" value="pet">Pet Shop<br><br>
+            
+
+
+            Como você prefere trabalhar:<br>
+            <input type="radio" name="sozinho" value="sozinho">Sozinho<br>
+            <input type="radio" name="dupla" value="dupla">Em Dupla<br>
+            <input type="radio" name="trio" value="trio">Em Trio<br>
+            <input type="radio" name="grupo" value="grupo">Em Grupo<br>
+
+
+            Conte-nos um pouco sobre sua vida:
+            <textarea 
+
+
+        </fieldset>
+    </div>
+</body>
+</html>

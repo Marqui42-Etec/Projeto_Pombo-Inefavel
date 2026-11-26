@@ -1,0 +1,48 @@
+Projeto Final - não haverá prova
+
+Vídeo - Limite é 5 minutos, margens de uns 20s para mais. 
+	Explicação
+	Mostrar o produto, mas o que é importante é mostrar o que você sabe
+	Não é para mostrar só que tá funcionando - R
+	Mostrar como funciona, o que você sabe
+	A parte de html/css não importa
+	Vamos usar PYTHON
+		Flask
+
+video
+	Codigo do arquivo python com as 3 rotas e a conexão com banco
+	Formulário que vai fazer o cadastrro
+	Parte que lista os dados do banco
+
+
+Sozinho - grava vídeo de até 5 min
+Dupla - os dois devem falar no vídeo
+Trio - os três devem falar proporcionalmente
+
+Subir no teams o link do git Hub
+	Link
+	Read.me
+	   Nome Time
+	   Tema
+	   Equipe - nome dos integrantes
+
+Primeiro passo do mundo observado - levantamento de requisito
+	PO - responsável 
+
+AJ - três papeis
+	PO product owner (levantamento de requisitos com o cliente - cara de negócios)
+	SM scream master (
+	ST scream team
+
+Páginas Web
+	Index
+   	   	De acordo com o tema
+	Cadastro
+	   	Formulário
+		Forma como seu banco será criado
+		Salvar tudo num banco de dados MySQL
+	Lista dos dados
+		Mostrar uma tabela, com tudo pronto
+		
+		
+		
