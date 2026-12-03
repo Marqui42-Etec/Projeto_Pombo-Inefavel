@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Resultado da pesquisa{% endblock %}
+{% block content %}
+<section class="wrap results">
+  <div class="kicker">Escolha do público / 2026</div>
+  <h1>Resultado da <em>pesquisa</em></h1>
+  {% if total %}
+    {% set lideres = ranking|selectattr('votos','equalto',ranking[0].votos)|list %}
+    <p class="lead">{% if lideres|length == 1 %}<strong>{{ lideres[0].titulo }}</strong> está na frente.{% else %}Há um empate entre {{ lideres|length }} filmes na primeira posição.{% endif %}</p>
+  {% else %}
+    <p class="lead">A sessão está começando. O primeiro voto abre a contagem.</p>
+  {% endif %}
+  <div class="tally"><strong>{{ total }} {{ 'voto registrado' if total == 1 else 'votos registrados' }}</strong><a href="{{ url_for('index') }}#cedula">{{ 'Alterar meu voto' if voto else 'Votar agora' }}</a></div>
+  <ol class="ranking">
+    {% set pos = namespace(lugar=0, anterior=-1) %}
+    {% for f in ranking %}
+      {% if f.votos != pos.anterior %}{% set pos.lugar = loop.index %}{% set pos.anterior = f.votos %}{% endif %}
+      <li>
+        <span class="position" aria-label="Posição {{ pos.lugar if total else 'a definir' }}">{{ '%02d'|format(pos.lugar) if total else '–' }}</span>
+        <img class="thumb" src="{{ url_for('static', filename='posteres/' ~ f.slug ~ '.webp') }}" alt="" width="68" height="68">
+        <div class="row-film"><strong>{{ f.titulo }}</strong>{% if voto == f.slug %}<span class="mine">Seu voto</span>{% endif %}
+          <div class="track" aria-hidden="true"><i style="width: {{ f.percentual }}%"></i></div>
+        </div>
+        <div class="figures"><strong>{{ ('%g'|format(f.percentual))|replace('.', ',') }}%</strong><span>{{ f.votos }} {{ 'voto' if f.votos == 1 else 'votos' }}</span></div>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
