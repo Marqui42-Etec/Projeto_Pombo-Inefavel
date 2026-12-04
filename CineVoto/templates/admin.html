@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Usuários cadastrados · CineVoto</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <main class="amplo">
+    <h1>Usuários cadastrados</h1>
+  <div class="rolagem"><table>
+    <thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Último login</th></tr></thead>
+    <tbody>{% for u in usuarios %}
+      <tr><td>{{ u.id }}</td><td>{{ u.nome }}</td><td>{{ u.email }}</td><td>{{ u.data }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <p><a href="/">Ir para a votação</a></p>
+  <form method="post" action="/sair">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}"><button class="secundario">Sair</button></form>
+  </main>
+</body>
+</html>

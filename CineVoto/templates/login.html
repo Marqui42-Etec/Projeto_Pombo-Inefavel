@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Entrar · CineVoto</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <main class="cartao">
+    <h1>Entrar no CineVoto</h1>
+    <p role="status" class="aviso">{{ mensagem }}</p>
+  <form method="post" action="/login">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+
+    <label>E-mail<input name="email" type="email" autocomplete="username" value="{{ email }}" maxlength="254" required></label>
+    <label>Senha do portal<input name="senha" type="password" autocomplete="current-password" required></label>
+    <button>Entrar</button>
+  </form>
+  <p class="rodape">Primeiro acesso? <a href="/cadastro">Criar uma conta</a></p>
+  </main>
+</body>
+</html>

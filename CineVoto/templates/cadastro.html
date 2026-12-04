@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Criar conta · CineVoto</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <main class="cartao">
+    <h1>Criar conta</h1>
+    <p role="status" class="aviso">{{ mensagem }}</p>
+  <form method="post" action="/cadastro">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+
+    <label>Nome<input name="nome" autocomplete="name" maxlength="100" value="{{ dados.get('nome', '') }}" required></label>
+    <label>Data de nascimento<input name="nascimento" type="date" value="{{ dados.get('nascimento', '') }}" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="username" value="{{ dados.get('email', '') }}" maxlength="254" required></label>
+    <label>Senha do portal<input name="senha" type="password" autocomplete="new-password" maxlength="128" required></label>
+
+    <button>Criar conta</button>
+  </form>
+  <p class="rodape">Já tem conta? <a href="/login">Entrar</a></p>
+  </main>
+</body>
+</html>
