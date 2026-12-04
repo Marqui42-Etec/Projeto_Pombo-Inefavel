@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="kicker light">Escolha do público <span> / </span> 2026</div>
+    <h1>Qual o melhor<br><em>filme do ano?</em></h1>
+    <p>Seis estreias, uma escolha. Qual desses filmes de 2026 merece o seu voto?</p>
+    <a class="jump" href="#cedula">Escolher meu filme</a>
+  </div>
+</section>
+<section class="wrap ballot" id="cedula" aria-labelledby="cedula-titulo">
+  <div class="section-head">
+    <div><div class="kicker">Cédula de votação</div><h2 id="cedula-titulo">Os filmes</h2></div>
+    <p>Selecione um título e confirme seu voto.</p>
+  </div>
+  <form method="post" action="{{ url_for('votar') }}" id="votacao">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <fieldset class="grid"><legend class="sr-only">Escolha seu filme favorito de 2026</legend>
+    {% for f in filmes %}
+      <label class="card">
+        <input class="pick" type="radio" name="filme" value="{{ f.slug }}" data-title="{{ f.titulo }}" required {% if voto == f.slug %}checked{% endif %} aria-labelledby="titulo-{{ f.slug }}" aria-describedby="desc-{{ f.slug }}">
+        <span class="art"><img src="{{ url_for('static', filename='posteres/' ~ f.slug ~ '.webp') }}" alt="" width="512" height="512" {% if loop.index > 3 %}loading="lazy"{% endif %}></span>
+        <span class="card-body"><span class="genre">{{ f.genero }}</span>
+          <strong class="movie" id="titulo-{{ f.slug }}">{{ f.titulo }}</strong>
+          <span class="synopsis" id="desc-{{ f.slug }}">{{ f.descricao }}</span>
+        </span>
+      </label>
+    {% endfor %}
+    </fieldset>
+    <div class="confirm">
+      <div><span class="kicker">Sua escolha</span><strong id="choice" aria-live="polite">Selecione um filme</strong></div>
+      <button type="submit">{% if voto %}Atualizar meu voto{% else %}Confirmar meu voto{% endif %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='voto.js') }}"></script>{% endblock %}
