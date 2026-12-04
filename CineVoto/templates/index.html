@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
+<section class="hero" style="--hero-art: url('{{ recurso_url('projetor.webp', 'projetor.svg') }}')">
   <div class="wrap hero-in">
     <div class="kicker light">Escolha do público <span> / </span> 2026</div>
     <h1>Qual o melhor<br><em>filme do ano?</em></h1>
@@ -19,7 +19,7 @@
     {% for f in filmes %}
       <label class="card">
         <input class="pick" type="radio" name="filme" value="{{ f.slug }}" data-title="{{ f.titulo }}" required {% if voto == f.slug %}checked{% endif %} aria-labelledby="titulo-{{ f.slug }}" aria-describedby="desc-{{ f.slug }}">
-        <span class="art"><img src="{{ url_for('static', filename='posteres/' ~ f.slug ~ '.webp') }}" alt="" width="512" height="512" {% if loop.index > 3 %}loading="lazy"{% endif %}></span>
+        <span class="art"><img src="{{ recurso_url('posteres/' ~ f.slug ~ '.webp', 'posteres/sem-poster.svg') }}" alt="" width="512" height="512" {% if loop.index > 3 %}loading="lazy"{% endif %}></span>
         <span class="card-body"><span class="genre">{{ f.genero }}</span>
           <strong class="movie" id="titulo-{{ f.slug }}">{{ f.titulo }}</strong>
           <span class="synopsis" id="desc-{{ f.slug }}">{{ f.descricao }}</span>

@@ -17,7 +17,7 @@
       {% if f.votos != pos.anterior %}{% set pos.lugar = loop.index %}{% set pos.anterior = f.votos %}{% endif %}
       <li>
         <span class="position" aria-label="Posição {{ pos.lugar if total else 'a definir' }}">{{ '%02d'|format(pos.lugar) if total else '–' }}</span>
-        <img class="thumb" src="{{ url_for('static', filename='posteres/' ~ f.slug ~ '.webp') }}" alt="" width="68" height="68">
+        <img class="thumb" src="{{ recurso_url('posteres/' ~ f.slug ~ '.webp', 'posteres/sem-poster.svg') }}" alt="" width="68" height="68">
         <div class="row-film"><strong>{{ f.titulo }}</strong>{% if voto == f.slug %}<span class="mine">Seu voto</span>{% endif %}
           <div class="track" aria-hidden="true"><i style="width: {{ f.percentual }}%"></i></div>
         </div>

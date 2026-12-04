@@ -41,6 +41,15 @@ def create_app(test_config=None):
     if admin_senha and not banco.buscar_usuario(admin_email):
         banco.cadastrar("Administrador", "", admin_email, generate_password_hash(admin_senha))
 
+    @app.context_processor
+    def recursos_visuais():
+        def recurso_url(nome, reserva):
+            if not (Path(app.static_folder) / nome).is_file():
+                nome = reserva
+            return url_for("static", filename=nome)
+
+        return {"recurso_url": recurso_url}
+
     @app.before_request
     def verificar_sessao():
         if request.endpoint in (None, "static"):
