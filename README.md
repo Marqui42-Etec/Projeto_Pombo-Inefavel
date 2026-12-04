@@ -10,3 +10,7 @@ Link do vídeo da explicação do projeto: https://www.youtube.com/watch?v=ko3Ex
                Vinicius Gabriel Marcelino Maciel
                Nicolas Alexandre de Santana Freitas
 </pre>
+
+## Código-fonte
+
+O código do site está na pasta [CineVoto](CineVoto/). Consulte as [instruções de instalação](CineVoto/README.md) e a [configuração do MySQL](CineVoto/MYSQL.md).
